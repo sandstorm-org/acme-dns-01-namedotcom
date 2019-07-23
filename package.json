@@ -1,0 +1,34 @@
+{
+	"name": "acme-dns-01-namedotcom",
+	"version": "0.0.1",
+	"description": "Name.com + Let's Encrypt for Node.js - ACME dns-01 challenges w/ ACME.js and Greenlock.js",
+	"main": "index.js",
+	"files": [
+		"lib",
+		"test.js"
+	],
+	"scripts": {
+		"test": "node test.js"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://git.coolaj86.com/coolaj86/acme-dns-01-namedotcom.js.git"
+	},
+	"keywords": [
+		"Name.com",
+		"namedotcom",
+		"dns",
+		"dns-01",
+		"letsencrypt",
+		"acme",
+		"greenlock"
+	],
+	"author": "AJ ONeal <coolaj86@gmail.com> (https://coolaj86.com/)",
+	"license": "MPL-2.0",
+	"devDependencies": {
+		"dotenv": "^8.0.0"
+	},
+	"dependencies": {
+		"acme-challenge-test": "^3.3.2"
+	}
+}
