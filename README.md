@@ -8,7 +8,7 @@ Handles ACME dns-01 challenges. Compatible with ACME.js and Greenlock.js. Passes
 
 -   Compatible
     -   Let’s Encrypt v2.1 / ACME draft 18 (2019)
-    -   Name.com API
+    -   Name.com v4 API
     -   ACME.js, Greenlock.js, and others
 -   Quality
     -   node v6 compatible VanillaJS
@@ -21,10 +21,22 @@ Handles ACME dns-01 challenges. Compatible with ACME.js and Greenlock.js. Passes
 npm install --save acme-dns-01-namedotcom
 ```
 
-Name.com Token:
+## Name.com API Token
 
--   Login to your account at: {{ Service URL }}
--   {{ Instructions to generate token }}
+-   Login to your account at: <https://www.name.com/>
+-   Generate a token at <https://www.name.com/account/settings/api>
+-   **Important** Enable API Access, _again_ at <https://www.name.com/account/settings/security>
+
+The following error is what you may get if you have Two-Factor Auth and don't _Enable API Access_ the second time:
+
+```json
+{
+	"message": "Permission Denied",
+	"details": "Authentication Error - Account Has Namesafe Enabled"
+}
+```
+
+If you're using the Whitelist IPs feature, don't forget to add your test environment!
 
 # Usage
 
@@ -32,7 +44,8 @@ First you create an instance with your credentials:
 
 ```js
 var dns01 = require('acme-dns-01-namedotcom').create({
-	baseUrl: '{{ api url }}', // default
+	baseUrl: 'http://api.name.com/v4/', // default
+	username: 'johndoe',
 	token: 'xxxx'
 });
 ```
@@ -51,7 +64,8 @@ var greenlock = Greenlock.create({
 });
 ```
 
-See [Greenlock Express](https://git.rootprojects.org/root/greenlock-express.js) and/or [Greenlock.js](https://git.rootprojects.org/root/greenlock.js) documentation for more details.
+See [Greenlock Express](https://git.rootprojects.org/root/greenlock-express.js)
+and/or [Greenlock.js](https://git.rootprojects.org/root/greenlock.js) documentation for more details.
 
 ## ACME.js
 
@@ -93,8 +107,8 @@ See acme-dns-01-test for more implementation details.
 # Tests
 
 ```bash
-# node ./test.js domain-zone api-token
-node ./test.js example.com xxxxxx
+# node ./test.js domain-zone username api-token
+node ./test.js example.com me xxxxxx
 ```
 
 # Authors
