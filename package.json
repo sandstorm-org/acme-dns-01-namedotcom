@@ -1,6 +1,6 @@
 {
 	"name": "acme-dns-01-namedotcom",
-	"version": "3.0.0",
+	"version": "3.0.1",
 	"description": "Name.com + Let's Encrypt for Node.js - ACME dns-01 challenges w/ ACME.js and Greenlock.js",
 	"main": "index.js",
 	"files": [
